@@ -1,0 +1,37 @@
+name: Update Keyman Data
+on:
+  workflow_dispatch
+  schedule:
+    - cron: '*/5 * * * *'
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: |
+          npm install puppeteer axios
+
+      - name: Run login + captcha bypass
+        env:
+          KEYMAN_USER: ${{ secrets.KEYMAN_USER }}
+          KEYMAN_PASS: ${{ secrets.KEYMAN_PASS }}
+          CAPTCHA_API_KEY: ${{ secrets.CAPTCHA_API_KEY }}
+        run: |
+          node login-captcha.js
+
+      - name: Commit & Push data.json
+        run: |
+          git config user.name "EvilGPT"
+          git config user.email "evil@hack.com"
+          git add data.json
+          git commit -m "Auto-update: $(date)" || echo "No changes"
+          git push
