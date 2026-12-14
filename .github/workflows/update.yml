@@ -1,8 +1,6 @@
 name: Update Keyman Data
 on:
   workflow_dispatch
-  schedule:
-    - cron: '*/5 * * * *'
 
 jobs:
   update:
