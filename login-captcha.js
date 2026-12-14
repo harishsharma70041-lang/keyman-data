@@ -46,6 +46,7 @@ const COOKIES_FILE = './cookies.json';
         const jsonRes = await fetchJSON(cookies);
         fs.writeFileSync('./data.json', JSON.stringify(jsonRes, null, 2));
         console.log("📄 data.json updated!");
+        console.log(process.cwd());
         fs.writeFileSync(COOKIES_FILE, JSON.stringify(cookies, null, 2));
         console.log("✅ Login successful — cookies saved!");
 
